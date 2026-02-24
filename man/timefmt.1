@@ -1,0 +1,93 @@
+.TH TIMEFMT 1 "2026-02-25" "timefmt 0.1.0" "User Commands"
+.SH NAME
+timefmt \- format the current time using chrono format strings
+.SH SYNOPSIS
+.B timefmt
+[\fIOPTIONS\fR]
+.SH DESCRIPTION
+.B timefmt
+outputs the current date and time formatted with a chrono format string.
+The default output format is \fB%Y\-%m\-%d %H:%M:%S\fR (local time).
+.PP
+Format syntax follows strftime conventions as implemented by the
+.B chrono
+Rust library.
+.SH OPTIONS
+.TP
+.B \-f\fR, \fB\-\-format \fIFMT\fR
+chrono format string. Default: \fB%Y\-%m\-%d %H:%M:%S\fR.
+.TP
+.B \-\-utc
+Use UTC instead of local time. Conflicts with \fB\-\-unix\fR.
+.TP
+.B \-\-unix
+Output Unix timestamp (seconds since epoch). Conflicts with \fB\-\-utc\fR.
+.TP
+.B \-h\fR, \fB\-\-help
+Print help information.
+.TP
+.B \-V\fR, \fB\-\-version
+Print version information.
+.SH EXAMPLES
+.PP
+Default output (local time):
+.RS
+.B timefmt
+.RE
+.PP
+Custom format:
+.RS
+.B timefmt \-\-format "%Y/%m/%d"
+.RE
+.PP
+UTC time:
+.RS
+.B timefmt \-\-utc
+.RE
+.PP
+Unix timestamp:
+.RS
+.B timefmt \-\-unix
+.RE
+.SH FORMAT DIRECTIVES
+Common chrono format directives:
+.TP
+.B %Y
+Four-digit year (e.g. 2026)
+.TP
+.B %m
+Month as zero-padded decimal (01\-12)
+.TP
+.B %d
+Day as zero-padded decimal (01\-31)
+.TP
+.B %H
+Hour (24h, 00\-23)
+.TP
+.B %M
+Minute (00\-59)
+.TP
+.B %S
+Second (00\-59)
+.TP
+.B %s
+Unix timestamp (seconds since 1970\-01\-01 00:00:00 UTC)
+.SH EXIT STATUS
+.TP
+.B 0
+Successful.
+.TP
+.B 1
+Runtime error.
+.TP
+.B 2
+Invalid arguments.
+.SH AUTHORS
+hisui
+.SH LICENSE
+MIT License. See the LICENSE file in the source distribution.
+.SH SEE ALSO
+.BR date (1),
+.BR strftime (3)
+.PP
+Source code: \fIhttps://github.com/hisuic/timefmt\fR
