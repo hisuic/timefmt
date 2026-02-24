@@ -34,3 +34,37 @@ impl Args {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn default_args() -> Args {
+        Args {
+            format: "%Y-%m-%d %H:%M:%S".into(),
+            utc: false,
+            unix: false,
+        }
+    }
+
+    #[test]
+    fn test_default_format_passthrough() {
+        let args = default_args();
+        assert_eq!(args.effective_format(), "%Y-%m-%d %H:%M:%S");
+    }
+
+    #[test]
+    fn test_unix_flag_overrides_format() {
+        let args = Args { unix: true, ..default_args() };
+        assert_eq!(args.effective_format(), "%s");
+    }
+
+    #[test]
+    fn test_custom_format() {
+        let args = Args {
+            format: "%Y/%m/%d".into(),
+            ..default_args()
+        };
+        assert_eq!(args.effective_format(), "%Y/%m/%d");
+    }
+}
