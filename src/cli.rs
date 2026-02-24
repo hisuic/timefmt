@@ -22,3 +22,15 @@ pub struct Args {
     #[arg(long)]
     pub unix: bool,
 }
+
+impl Args {
+    /// フラグの組み合わせから最終的なフォーマット文字列を決定する。
+    pub fn effective_format(&self) -> String {
+        if self.unix {
+            // --unix は chrono の %s (Unix 秒) に固定
+            "%s".to_string()
+        } else {
+            self.format.clone()
+        }
+    }
+}
