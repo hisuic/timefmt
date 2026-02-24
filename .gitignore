@@ -1,0 +1,4 @@
+/target
+pkg/pkg/
+pkg/src/
+*.pkg.tar.zst
