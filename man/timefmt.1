@@ -16,12 +16,27 @@ Rust library.
 .TP
 .B \-f\fR, \fB\-\-format \fIFMT\fR
 chrono format string. Default: \fB%Y\-%m\-%d %H:%M:%S\fR.
+Overridden by \fB\-\-twelve\fR, \fB\-\-no\-seconds\fR, and \fB\-\-unix\fR.
+.TP
+.B \-\-twelve
+Use 12\-hour format. Conflicts with \fB\-\-twentyfour\fR and \fB\-\-unix\fR.
+.TP
+.B \-\-twentyfour
+Explicitly use 24\-hour format. Conflicts with \fB\-\-twelve\fR.
+.TP
+.B \-\-no\-seconds
+Omit seconds from the output. Conflicts with \fB\-\-unix\fR.
 .TP
 .B \-\-utc
 Use UTC instead of local time. Conflicts with \fB\-\-unix\fR.
 .TP
 .B \-\-unix
-Output Unix timestamp (seconds since epoch). Conflicts with \fB\-\-utc\fR.
+Output Unix timestamp (seconds since epoch).
+Conflicts with \fB\-\-utc\fR, \fB\-\-twelve\fR, and \fB\-\-no\-seconds\fR.
+.TP
+.B \-\-log \fIFILE\fR
+Write debug logs to \fIFILE\fR. The log level can be controlled with the
+\fBRUST_LOG\fR environment variable (default: \fBtimefmt=debug\fR).
 .TP
 .B \-h\fR, \fB\-\-help
 Print help information.
@@ -49,6 +64,16 @@ Unix timestamp:
 .RS
 .B timefmt \-\-unix
 .RE
+.PP
+12-hour format without seconds:
+.RS
+.B timefmt \-\-twelve \-\-no\-seconds
+.RE
+.PP
+Debug logging:
+.RS
+.B timefmt \-\-log /tmp/timefmt.log
+.RE
 .SH FORMAT DIRECTIVES
 Common chrono format directives:
 .TP
@@ -64,24 +89,38 @@ Day as zero-padded decimal (01\-31)
 .B %H
 Hour (24h, 00\-23)
 .TP
+.B %I
+Hour (12h, 01\-12)
+.TP
 .B %M
 Minute (00\-59)
 .TP
 .B %S
 Second (00\-59)
 .TP
+.B %p
+AM or PM
+.TP
 .B %s
 Unix timestamp (seconds since 1970\-01\-01 00:00:00 UTC)
+.TP
+.B %Z
+Timezone abbreviation (e.g. JST, UTC)
+.SH ENVIRONMENT
+.TP
+.B RUST_LOG
+Controls the log level when \fB\-\-log\fR is active.
+Example: \fBRUST_LOG=trace timefmt \-\-log /tmp/debug.log\fR
 .SH EXIT STATUS
 .TP
 .B 0
 Successful.
 .TP
 .B 1
-Runtime error.
+Runtime error (e.g. cannot create log file).
 .TP
 .B 2
-Invalid arguments.
+Invalid arguments (conflicting flags or unknown options).
 .SH AUTHORS
 hisui
 .SH LICENSE
